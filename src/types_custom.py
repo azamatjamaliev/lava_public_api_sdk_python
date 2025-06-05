@@ -108,6 +108,8 @@ class WebhookEvent(BaseModel):
     created_at: datetime
 
 class PaymentCreateRequest(BaseModel):
+    offer_id: str
+    email: str
     amount: float
     currency: str
     payment_method: PaymentMethod

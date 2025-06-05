@@ -1,6 +1,6 @@
 import pytest
 from src.client import LavaClient
-from src.types import Product, ProductType, FeedItemType
+from src.types_custom import Product, ProductType, FeedItemType, PaymentCreateRequest, PaymentMethod
 import os
 import json
 import tempfile
@@ -75,15 +75,19 @@ def test_create_and_get_payment_integration(real_client):
     periodicity = price.periodicity if hasattr(price, 'periodicity') else None
     
     # Use a supported payment method for the currency
-    payment_method = "PAYPAL" if price.currency == "EUR" else "BANK131"
+    payment_method = PaymentMethod.CARD
     
     # Create a payment
     payment_init = real_client.create_payment(
-        offer_id=offer.id,
-        currency=price.currency,
-        payment_method=payment_method,
-        email=test_email,
-        periodicity=periodicity
+        PaymentCreateRequest(
+            offer_id=offer.id,
+            email=test_email,
+            amount=price.amount,
+            currency=price.currency,
+            payment_method=payment_method,
+            products=[product],
+            metadata={"periodicity": periodicity}
+        )
     )
     
     assert payment_init.id is not None

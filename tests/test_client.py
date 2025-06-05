@@ -14,20 +14,24 @@ import hashlib
 def mock_response():
     return {
         "id": "pay_123",
-        "amount": 29.99,
-        "currency": "USD",
+        "type": "payment",
+        "datetime": "2024-01-01T00:00:00Z",
         "status": "completed",
-        "payment_method": "card",
-        "created_at": "2024-01-01T00:00:00Z",
-        "updated_at": "2024-01-01T00:00:00Z",
-        "products": [
-            {
-                "id": "prod_123",
-                "name": "Test Product",
-                "price": 29.99,
-                "currency": "USD"
-            }
-        ]
+        "receipt": {
+            "amount": 29.99,
+            "currency": "USD",
+            "fee": 0.0
+        },
+        "buyer": {
+            "email": "test@example.com",
+            "cardMask": "1234****5678"
+        },
+        "product": {
+            "name": "Test Product",
+            "offer": "offer_123"
+        },
+        "amountTotal": {"currency": "USD", "amount": 29.99},
+        "paymentUrl": "https://example.com/pay/123"
     }
 
 @pytest.fixture
@@ -43,23 +47,23 @@ def test_create_payment(client, mock_response):
         mock_request.return_value.raise_for_status = Mock()
         
         request = PaymentCreateRequest(
+            offer_id="offer_123",
+            email="test@example.com",
             amount=29.99,
             currency="USD",
             payment_method=PaymentMethod.CARD,
             products=[
                 Product(
                     id="prod_123",
-                    name="Test Product",
-                    price=29.99,
-                    currency="USD"
+                    title="Test Product",
+                    type="DIGITAL_PRODUCT"
                 )
             ]
         )
         
         payment = client.create_payment(request)
         assert payment.id == "pay_123"
-        assert payment.status == PaymentStatus.COMPLETED
-        assert payment.payment_method == PaymentMethod.CARD
+        assert payment.status == "completed"
 
 def test_get_payment(client, mock_response):
     with patch('requests.Session.request') as mock_request:
@@ -68,7 +72,7 @@ def test_get_payment(client, mock_response):
         
         payment = client.get_payment("pay_123")
         assert payment.id == "pay_123"
-        assert payment.status == PaymentStatus.COMPLETED
+        assert payment.status == "completed"
 
 def test_update_payment(client, mock_response):
     with patch('requests.Session.request') as mock_request:
@@ -82,17 +86,17 @@ def test_update_payment(client, mock_response):
         
         payment = client.update_payment("pay_123", request)
         assert payment.id == "pay_123"
-        assert payment.status == PaymentStatus.COMPLETED
+        assert payment.status == "completed"
 
 def test_list_payments(client, mock_response):
     with patch('requests.Session.request') as mock_request:
-        mock_request.return_value.json.return_value = {"data": [mock_response]}
+        mock_request.return_value.json.return_value = {"items": [mock_response]}
         mock_request.return_value.raise_for_status = Mock()
         
         payments = client.list_payments(status=PaymentStatus.COMPLETED)
         assert len(payments) == 1
         assert payments[0].id == "pay_123"
-        assert payments[0].status == PaymentStatus.COMPLETED
+        assert payments[0].status == "completed"
 
 def test_verify_webhook_signature():
     # Создаем временный конфиг-файл

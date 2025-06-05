@@ -2,7 +2,7 @@ import json
 import time
 from typing import Optional, Dict, Any, List
 import requests
-from .types import (
+from .types_custom import (
     Payment, PaymentCreateRequest, PaymentUpdateRequest,
     Product, PaymentStatus, PaymentMethod, ProductsResponse, FeedItemType, PaymentInitResponse
 )
@@ -54,26 +54,12 @@ class LavaClient:
                     raise
                 time.sleep(2 ** attempt)  # Exponential backoff
     
-    def create_payment(
-        self,
-        offer_id: str,
-        currency: str,
-        payment_method: str,
-        email: str,
-        periodicity: str = None,
-        metadata: Optional[Dict[str, Any]] = None
-    ) -> PaymentInitResponse:
+    def create_payment(self, request: PaymentCreateRequest) -> PaymentInitResponse:
         """Create a new payment."""
-        data = {
-            "offerId": offer_id,
-            "currency": currency,
-            "paymentMethod": payment_method,
-            "email": email
-        }
-        if periodicity:
-            data["periodicity"] = periodicity
-        if metadata:
-            data["metadata"] = metadata
+        data = request.model_dump()
+        # Переименую offer_id -> offerId для API
+        data["offerId"] = data.pop("offer_id")
+        data["email"] = data["email"]
         response = self._make_request("POST", "/api/v2/invoice", data=data)
         print("Raw create_payment response:", response)
         return PaymentInitResponse(**response)

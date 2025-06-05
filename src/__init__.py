@@ -1,6 +1,6 @@
 from .client import LavaClient
 from .webhook_server import WebhookServer
-from .types import (
+from .types_custom import (
     Payment, PaymentCreateRequest, PaymentUpdateRequest,
     Product, PaymentStatus, PaymentMethod, WebhookEvent, WebhookConfig
 )

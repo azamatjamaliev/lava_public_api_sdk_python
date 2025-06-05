@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request, HTTPException, Header
 from fastapi.responses import JSONResponse
 from typing import Optional, Dict, Any, Callable
 import json
-from .types import WebhookEvent
+from .types_custom import WebhookEvent
 from .client import LavaClient
 
 class WebhookServer:

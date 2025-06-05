@@ -1,7 +1,7 @@
 import os
 import json
 from typing import Optional
-from .types import Config, WebhookConfig
+from .types_custom import Config, WebhookConfig
 from dotenv import load_dotenv
 
 class Configuration:
