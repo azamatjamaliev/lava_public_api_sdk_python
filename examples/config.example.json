@@ -1,0 +1,12 @@
+{
+  "api_key": "your-api-key-here",
+  "env": "sandbox",
+  "webhook_secret_key": "your-webhook-secret",
+  "base_url": "https://gate.lava.top",
+  "timeout": 30,
+  "webhook": {
+    "url": "https://your-domain.com/webhook",
+    "secret": "your-webhook-secret",
+    "events": ["payment.success", "payment.failed"]
+  }
+}
