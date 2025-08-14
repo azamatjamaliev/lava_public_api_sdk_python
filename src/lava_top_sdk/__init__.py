@@ -44,7 +44,7 @@ from .types_custom import (
     PaymentStatus,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __author__ = "LavaTop Team"
 __email__ = "support@lava.top"
 __description__ = "Python client for Lava.top API"
