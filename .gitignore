@@ -50,20 +50,19 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Configuration files
+# Configuration files (keep only examples)
 config.json
-*.env
-.env.*
-!.env.example
+documentation.yaml
 
-# Jupyter Notebook
-.ipynb_checkpoints
-*.ipynb
-
-# mypy
+# Temporary and cache files
 .mypy_cache/
 .dmypy.json
 dmypy.json
+
+# Testing
+.tox/
+.nox/
+.coverage.*
 
 # Distribution / packaging
 .Python
@@ -81,4 +80,4 @@ var/
 wheels/
 *.egg-info/
 .installed.cfg
-*.egg 
+*.egg

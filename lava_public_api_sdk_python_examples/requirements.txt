@@ -1,0 +1,17 @@
+# Core dependencies for examples and test server
+requests>=2.31.0
+pydantic>=2.5.0
+
+# For test server (optional - only if using FastAPI version)
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# For examples
+python-dotenv>=1.0.0
+
+# Development tools
+pytest>=7.4.0
+black>=23.0.0
+
+# Install LavaTop SDK from parent directory
+# pip install -e ../lava_public_api_sdk_python
